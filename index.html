@@ -1,0 +1,428 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#b8860b">
+<title>バンコク観光プラン｜ベストバランス案</title>
+<style>
+:root{
+  --bg:#fffaf2;
+  --ink:#2a1f10;
+  --sub:#6b5d44;
+  --gold:#b8860b;
+  --orange:#d96b2c;
+  --temple:#8a3a1f;
+  --boat:#1f6b8a;
+  --warn:#c0392b;
+  --warn-bg:#ffe9e3;
+  --info:#1f6b8a;
+  --info-bg:#e3f1f7;
+  --ok:#2e7d32;
+  --ok-bg:#e6f4e6;
+  --card:#ffffff;
+  --line:#e9d9b8;
+  --shadow:0 2px 8px rgba(120,80,20,.08);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{
+  font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic UI","Meiryo",sans-serif;
+  background:var(--bg);
+  color:var(--ink);
+  line-height:1.65;
+  font-size:16px;
+  padding-bottom:60px;
+}
+header{
+  background:linear-gradient(135deg,#d96b2c 0%,#b8860b 100%);
+  color:#fff;
+  padding:18px 16px 22px;
+  position:sticky;
+  top:0;
+  z-index:10;
+  box-shadow:0 2px 10px rgba(0,0,0,.15);
+}
+header .tag{font-size:11px;opacity:.92;letter-spacing:.05em}
+header h1{font-size:20px;margin:4px 0 6px;line-height:1.3}
+header .sub{font-size:13px;opacity:.95}
+main{padding:16px 14px}
+section{margin-bottom:24px}
+h2{
+  font-size:17px;
+  margin:0 0 10px;
+  padding-left:10px;
+  border-left:4px solid var(--orange);
+  color:var(--temple);
+}
+.card{
+  background:var(--card);
+  border-radius:14px;
+  padding:14px;
+  margin-bottom:10px;
+  box-shadow:var(--shadow);
+}
+.now{background:#fff7e6;border:2px solid var(--gold)}
+.now .label{
+  display:inline-block;background:var(--gold);color:#fff;
+  font-size:11px;padding:2px 10px;border-radius:999px;font-weight:700;
+}
+.now h3{margin:8px 0 6px;font-size:16px;color:var(--temple)}
+.now p{margin:4px 0;font-size:14px}
+.alert{
+  border-radius:12px;padding:10px 12px;margin-bottom:8px;font-size:13px;
+}
+.alert.warn{background:var(--warn-bg);border-left:4px solid var(--warn);color:#8a2a1f}
+.alert.info{background:var(--info-bg);border-left:4px solid var(--info);color:#173f55}
+.alert.ok{background:var(--ok-bg);border-left:4px solid var(--ok);color:#1f4f1f}
+.alert strong{display:block;margin-bottom:2px}
+
+.timeline{padding-left:0;list-style:none;margin:0;position:relative}
+.timeline::before{
+  content:"";position:absolute;left:54px;top:8px;bottom:8px;
+  width:2px;background:var(--line);
+}
+.timeline > li{position:relative;padding:0 0 12px 70px;min-height:44px}
+.timeline .time{
+  position:absolute;left:0;top:2px;width:46px;text-align:right;
+  font-weight:700;color:var(--orange);font-size:14px;
+}
+.timeline .dot{
+  position:absolute;left:48px;top:6px;width:14px;height:14px;
+  border-radius:50%;background:#fff;border:3px solid var(--orange);
+  box-shadow:0 0 0 3px var(--bg);
+}
+.timeline .move .dot{border-color:var(--boat)}
+.timeline .body{
+  background:#fff;border-radius:10px;padding:10px 12px;box-shadow:var(--shadow);
+}
+.timeline .move .body{background:#f1f7fa}
+.timeline h4{margin:0 0 4px;font-size:15px;color:var(--temple)}
+.timeline .move h4{color:var(--boat)}
+.timeline p{margin:2px 0;font-size:13px;color:var(--sub)}
+.timeline .meta{font-size:12px;color:var(--sub);margin-top:4px}
+.timeline .meta span{margin-right:8px}
+
+.mlink{
+  display:inline-flex;align-items:center;gap:4px;
+  background:var(--orange);color:#fff;text-decoration:none;
+  padding:6px 12px;border-radius:999px;font-size:12px;font-weight:700;margin-top:6px;
+}
+.mlink.boat{background:var(--boat)}
+.mlink::before{content:"📍";font-size:11px}
+
+.move-card{
+  background:#f1f7fa;border-left:4px solid var(--boat);
+  border-radius:10px;padding:12px;margin-bottom:8px;
+}
+.move-card h4{margin:0 0 4px;font-size:14px;color:var(--boat)}
+.move-card .detail{font-size:12px;color:var(--sub);margin-top:4px}
+
+.map-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.map-grid a{
+  background:#fff;border:1px solid var(--line);border-radius:10px;
+  padding:10px 8px;text-decoration:none;color:var(--temple);
+  font-size:13px;font-weight:600;text-align:center;box-shadow:var(--shadow);
+}
+
+.rules{padding-left:18px;margin:6px 0;font-size:13px}
+.rules li{margin-bottom:4px}
+
+.alt-route{
+  background:#fff;border-radius:10px;padding:12px;
+  border:1px dashed var(--gold);margin-bottom:8px;
+}
+.alt-route h4{margin:0 0 4px;font-size:14px;color:var(--gold)}
+.alt-route p{font-size:13px;margin:2px 0;color:var(--sub)}
+
+.note{
+  background:#fff;border-radius:10px;padding:12px;
+  font-size:13px;box-shadow:var(--shadow);
+}
+.note dt{font-weight:700;color:var(--temple);margin-top:8px}
+.note dt:first-child{margin-top:0}
+.note dd{margin:2px 0 0;color:var(--sub)}
+
+footer{
+  text-align:center;padding:24px 16px 40px;font-size:11px;color:var(--sub);
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="tag">2026/05/16 ・ Plan ① ベストバランス</div>
+  <h1>バンコク 寺院3つ＋夕景＋中華街</h1>
+  <div class="sub">JW Marriott発 13:00 → ヤワラート夕食 → ホテル戻り</div>
+</header>
+
+<main>
+
+<section>
+  <h2>1. 今日の結論</h2>
+  <div class="card">
+    <p style="margin:0;font-size:14px;">
+      <strong>13:00ホテル発</strong> → Grabで王宮へ → <strong>ワット・プラケオ → ワット・ポー → 渡し舟 → ワット・アルン（夕景）</strong> → 渡し舟戻り → <strong>ヤワラートで夕食</strong> → Grabで帰還。
+    </p>
+    <p style="margin:8px 0 0;font-size:13px;color:var(--sub)">
+      鍵は <strong style="color:var(--temple)">14:00前にプラケオ到着</strong> と <strong style="color:var(--temple)">18:30–19:00のアルン夕景</strong>。
+    </p>
+  </div>
+  <div class="alert warn">
+    <strong>⚠ 服装：今すぐ確認</strong>
+    半ズボンは王宮入口でサロン（巻きスカート）レンタル必須。<strong>デポジット200THB</strong>（返却で戻る）。タンクトップ・肩出しNG。
+  </div>
+  <div class="alert warn">
+    <strong>⚠ ワット・プラケオは15:30最終入場（目安）</strong>
+    王室行事で臨時休あり。出発前に最新情報を確認。
+  </div>
+  <div class="alert info">
+    <strong>☀ 5月のバンコクは体感35–40℃</strong>
+    水2L・日傘・帽子・サングラス・小銭（小額バーツ）。
+  </div>
+</section>
+
+<section>
+  <h2>2. 現在地：今やること</h2>
+  <div class="card now">
+    <span class="label">NOW</span>
+    <h3>JW Marriott Hotel Bangkok</h3>
+    <p>① 服装を寺院仕様に（長ズボン or 膝下スカート／半ズボンなら現地でサロン）</p>
+    <p>② 水・現金少額・モバイルバッテリーを用意</p>
+    <p>③ <strong>Grabアプリで「Grand Palace」を呼ぶ</strong>（200–300THB目安）</p>
+    <a class="mlink" href="https://www.google.com/maps/search/?api=1&query=JW+Marriott+Hotel+Bangkok+Sukhumvit" target="_blank" rel="noopener">JW Marriottマップ</a>
+  </div>
+</section>
+
+<section>
+  <h2>3. タイムライン</h2>
+  <ul class="timeline">
+
+    <li class="move">
+      <span class="time">13:00</span><span class="dot"></span>
+      <div class="body">
+        <h4>🚖 Grab → 王宮</h4>
+        <p>所要 30–45分（高速利用推奨）</p>
+        <div class="meta"><span>💰 200–300THB</span><span>📏 約9km</span></div>
+      </div>
+    </li>
+
+    <li>
+      <span class="time">13:45</span><span class="dot"></span>
+      <div class="body">
+        <h4>🏛 ワット・プラケオ／王宮</h4>
+        <p>エメラルド仏・タイ最高聖地。入場 約500THB。</p>
+        <p>滞在 約1時間45分。混雑時は本堂を優先。</p>
+        <a class="mlink" href="https://www.google.com/maps/search/?api=1&query=Temple+of+the+Emerald+Buddha+Bangkok" target="_blank" rel="noopener">Google Maps</a>
+      </div>
+    </li>
+
+    <li class="move">
+      <span class="time">15:30</span><span class="dot"></span>
+      <div class="body">
+        <h4>🚶 徒歩 → ワット・ポー</h4>
+        <p>南へ徒歩10分。日陰少なめ。</p>
+        <div class="meta"><span>📏 約700m</span></div>
+      </div>
+    </li>
+
+    <li>
+      <span class="time">15:45</span><span class="dot"></span>
+      <div class="body">
+        <h4>🛕 ワット・ポー（涅槃仏）</h4>
+        <p>全長46mの黄金涅槃仏。入場 約300THB（ボトル水付）。</p>
+        <p>滞在 約60分。足裏の螺鈿は外せない撮影ポイント。</p>
+        <a class="mlink" href="https://www.google.com/maps/search/?api=1&query=Wat+Pho+Bangkok" target="_blank" rel="noopener">Google Maps</a>
+      </div>
+    </li>
+
+    <li class="move">
+      <span class="time">16:50</span><span class="dot"></span>
+      <div class="body">
+        <h4>⛴ 渡し舟 ター・ティアン → ワット・アルン</h4>
+        <p>5THB／所要4分／06:00–22:00運航。</p>
+        <a class="mlink boat" href="https://www.google.com/maps/search/?api=1&query=Tha+Tien+Pier+Bangkok" target="_blank" rel="noopener">ター・ティアン桟橋</a>
+      </div>
+    </li>
+
+    <li>
+      <span class="time">17:00</span><span class="dot"></span>
+      <div class="body">
+        <h4>🌅 ワット・アルン（暁の寺）</h4>
+        <p>入場 約200THB。中央塔は急階段（〜17:30に登頂推奨）。</p>
+        <p>17:30以降は<strong>対岸（ター・ティアン側）に戻って夕景撮影</strong>がベスト。日没 約18:48。</p>
+        <a class="mlink" href="https://www.google.com/maps/search/?api=1&query=Wat+Arun+Bangkok" target="_blank" rel="noopener">Google Maps</a>
+      </div>
+    </li>
+
+    <li class="move">
+      <span class="time">18:15</span><span class="dot"></span>
+      <div class="body">
+        <h4>⛴ 渡し舟 → ター・ティアン戻り</h4>
+        <p>The Deck／Sala Rattanakosin屋上から黄金時間の塔を撮影。</p>
+        <a class="mlink" href="https://www.google.com/maps/search/?api=1&query=The+Deck+by+Arun+Residence+Bangkok" target="_blank" rel="noopener">The Deck</a>
+      </div>
+    </li>
+
+    <li>
+      <span class="time">19:00</span><span class="dot"></span>
+      <div class="body">
+        <h4>🍜 ヤワラート（中華街）夕食</h4>
+        <p>Grab 15分／約100THB。屋台多数。Jeh O Chula（要並び）／T&K Seafood／Nai Eak Roll Noodle。</p>
+        <a class="mlink" href="https://www.google.com/maps/search/?api=1&query=Yaowarat+Road+Chinatown+Bangkok" target="_blank" rel="noopener">Google Maps</a>
+      </div>
+    </li>
+
+    <li class="move">
+      <span class="time">21:00頃</span><span class="dot"></span>
+      <div class="body">
+        <h4>🚖 Grab → JW Marriott</h4>
+        <p>所要 25–35分／200–300THB。</p>
+      </div>
+    </li>
+
+  </ul>
+</section>
+
+<section>
+  <h2>4. 移動手段カード</h2>
+
+  <div class="move-card">
+    <h4>🚖 Grab（ホテル → 王宮）</h4>
+    <div class="detail">200–300THB・30–45分。アプリ事前ダウンロード推奨。現金可。ドライバー英語ほぼ通じない前提でMap表示。</div>
+  </div>
+
+  <div class="move-card">
+    <h4>🚶 徒歩（プラケオ → ポー）</h4>
+    <div class="detail">700m・約10分。Sanam Chai通り沿い。日陰少。水必携。</div>
+  </div>
+
+  <div class="move-card">
+    <h4>⛴ 渡し舟（ター・ティアン ⇄ アルン）</h4>
+    <div class="detail">5THB・所要4分・約10分間隔。06:00–22:00。チケット窓口で硬貨。</div>
+  </div>
+
+  <div class="move-card">
+    <h4>🚖 Grab（夕食後 → ホテル）</h4>
+    <div class="detail">混雑時はMRTフアランポーン駅 → スクンビット線アソーク経由のほうが速い場合あり。</div>
+  </div>
+
+  <div class="move-card">
+    <h4>🚇 代替：MRT＋徒歩</h4>
+    <div class="detail">サナームチャイ駅（MRT Blue Line）からワット・ポーへ徒歩7分。帰路に使うと渋滞回避できる。</div>
+  </div>
+</section>
+
+<section>
+  <h2>5. 地図リンク集</h2>
+  <div class="map-grid">
+    <a href="https://www.google.com/maps/search/?api=1&query=JW+Marriott+Hotel+Bangkok+Sukhumvit" target="_blank" rel="noopener">JW Marriott</a>
+    <a href="https://www.google.com/maps/search/?api=1&query=Temple+of+the+Emerald+Buddha+Bangkok" target="_blank" rel="noopener">エメラルド寺院／王宮</a>
+    <a href="https://www.google.com/maps/search/?api=1&query=Wat+Pho+Bangkok" target="_blank" rel="noopener">ワット・ポー</a>
+    <a href="https://www.google.com/maps/search/?api=1&query=Wat+Arun+Bangkok" target="_blank" rel="noopener">ワット・アルン</a>
+    <a href="https://www.google.com/maps/search/?api=1&query=Tha+Tien+Pier+Bangkok" target="_blank" rel="noopener">ター・ティアン桟橋</a>
+    <a href="https://www.google.com/maps/search/?api=1&query=Sathorn+Pier+Central+Pier+Bangkok" target="_blank" rel="noopener">サトーン桟橋</a>
+    <a href="https://www.google.com/maps/search/?api=1&query=Yaowarat+Road+Chinatown+Bangkok" target="_blank" rel="noopener">ヤワラート</a>
+    <a href="https://www.google.com/maps/search/?api=1&query=The+Deck+by+Arun+Residence+Bangkok" target="_blank" rel="noopener">The Deck（夕景）</a>
+  </div>
+</section>
+
+<section>
+  <h2>6. 寺院の注意事項</h2>
+  <div class="card">
+    <p style="margin:0;font-weight:700;color:var(--temple)">共通ルール</p>
+    <ul class="rules">
+      <li>肩・膝が出る服NG（タンクトップ／ノースリ／半ズボン／ショーパン／透ける素材）</li>
+      <li>本堂は<strong>靴を脱ぐ</strong>。仏像に足を向けない。女性は僧侶に直接触れない</li>
+      <li>写真OK／フラッシュNGの場所あり</li>
+    </ul>
+
+    <p style="margin:10px 0 0;font-weight:700;color:var(--temple)">ワット・プラケオ（最厳格）</p>
+    <ul class="rules">
+      <li>入場 約500THB／15:30最終入場（目安）</li>
+      <li>サロンはデポジット200THB（返却で戻る）</li>
+      <li><strong>「ガイドが必要」「今日は休み」と声かけ＝詐欺</strong>。正門以外の案内を信じない</li>
+    </ul>
+
+    <p style="margin:10px 0 0;font-weight:700;color:var(--temple)">ワット・ポー</p>
+    <ul class="rules">
+      <li>入場 約300THB／靴は袋に入れて持ち歩く</li>
+      <li>足裏の螺鈿。108個の鉢にコイン投入（20THBで両替可）</li>
+    </ul>
+
+    <p style="margin:10px 0 0;font-weight:700;color:var(--temple)">ワット・アルン</p>
+    <ul class="rules">
+      <li>入場 約200THB／本塔は<strong>急階段</strong>、足元注意</li>
+      <li>夕景は<strong>対岸から撮影</strong>。塔自体は16:00–17:30が順光で綺麗</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <h2>7. 迷った時の代替ルート</h2>
+
+  <div class="alt-route">
+    <h4>A. プラケオが閉門していたら</h4>
+    <p>→ ワット・ポーへ直行。空いた時間でワット・アルンを先に行き、夕景は<strong>The Deck</strong>でディナーしながら鑑賞。</p>
+  </div>
+
+  <div class="alt-route">
+    <h4>B. 暑さで限界が来たら</h4>
+    <p>→ ICONSIAM（モール）でクールダウン。BTS／川バスでアクセス可。屋上から夕景も見える。</p>
+  </div>
+
+  <div class="alt-route">
+    <h4>C. 渡し舟が混雑／止まっていたら</h4>
+    <p>→ Grabで橋を渡ってワット・アルンへ（10分・100THB前後）。スコール時は徒歩より確実。</p>
+  </div>
+
+  <div class="alt-route">
+    <h4>D. スコールが来たら</h4>
+    <p>→ ワット・ポーの回廊や王宮内の建物で雨宿り。バンコクの雨は30–60分で止む。</p>
+  </div>
+
+  <div class="alt-route">
+    <h4>E. 体力が余ったら</h4>
+    <p>→ 帰路にアジアティーク（ナイトマーケット・観覧車）。サトーン桟橋から無料シャトル船あり。</p>
+  </div>
+</section>
+
+<section>
+  <h2>8. 夕方以降の選択肢</h2>
+  <div class="map-grid">
+    <a href="https://www.google.com/maps/search/?api=1&query=The+Deck+by+Arun+Residence+Bangkok" target="_blank" rel="noopener">The Deck（夕食＋夕景）</a>
+    <a href="https://www.google.com/maps/search/?api=1&query=Yaowarat+Chinatown+Bangkok" target="_blank" rel="noopener">ヤワラート屋台</a>
+    <a href="https://www.google.com/maps/search/?api=1&query=Asiatique+The+Riverfront+Bangkok" target="_blank" rel="noopener">アジアティーク</a>
+    <a href="https://www.google.com/maps/search/?api=1&query=ICONSIAM+Bangkok" target="_blank" rel="noopener">ICONSIAM</a>
+    <a href="https://www.google.com/maps/search/?api=1&query=Jodd+Fairs+Rama+9+Bangkok" target="_blank" rel="noopener">Jodd Fairs（夜市）</a>
+    <a href="https://www.google.com/maps/search/?api=1&query=Sirocco+Sky+Bar+Bangkok" target="_blank" rel="noopener">Sirocco（夜景バー）</a>
+  </div>
+</section>
+
+<section>
+  <h2>9. 緊急メモ</h2>
+  <div class="note">
+    <dt>🚨 ツーリストポリス</dt>
+    <dd>1155（24時間・英語可）</dd>
+    <dt>🏥 救急</dt>
+    <dd>1669／Bumrungrad Hospital（JW Marriottから車5分）</dd>
+    <dt>💴 両替</dt>
+    <dd>「SuperRich」レート良。ホテル両替は割高。</dd>
+    <dt>📱 通信</dt>
+    <dd>AIS／TrueMove eSIM が便利。Grab／Google Maps常時使用想定。</dd>
+    <dt>💧 詐欺注意</dt>
+    <dd>「王宮は今日休み」「特別ルートがある」と声かけるトゥクトゥク・スーツ男は100%詐欺。無視。</dd>
+    <dt>🚖 Grabが捕まらない時</dt>
+    <dd>Bolt（同等アプリ）も使える。流しのメータータクシーは行先拒否・メーター不使用が多く非推奨。</dd>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  情報は2026年5月時点の一般情報を基にした目安。営業時間・料金は現地で要確認。<br>
+  Plan ① ベストバランス案
+</footer>
+
+</body>
+</html>
